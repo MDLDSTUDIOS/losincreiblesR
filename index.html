@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Equipo Rojo! 🎅</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 50%, #8B0000 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.5em;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scale(0.5) rotate(-10deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #8B0000;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .team-color {
+            font-size: 4em;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            margin: 20px 0;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .members-container {
+            margin: 30px 0;
+        }
+
+        .member {
+            background: linear-gradient(135deg, #DC143C, #8B0000);
+            color: white;
+            padding: 15px 25px;
+            margin: 15px 0;
+            border-radius: 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+            transform: translateX(-100vw);
+            opacity: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .member.show {
+            animation: slideInMember 0.8s ease-out forwards;
+        }
+
+        @keyframes slideInMember {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff0000;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        button {
+            background: linear-gradient(135deg, #0f4c27, #1a7a3e);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .emoji {
+            font-size: 2em;
+            display: inline-block;
+            animation: rotate 2s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="start-screen">
+            <h1>🎄 Picnic Navideño 🎅</h1>
+            <p style="font-size: 1.8em; margin: 10px 0; color: #8B0000; font-weight: bold;">Los Increíbles</p>
+            <p style="font-size: 1.3em; margin: 20px 0;">¿Listo para descubrir tu equipo?</p>
+            <button onclick="revealTeam()">¡REVELAR EQUIPO!</button>
+        </div>
+
+        <div id="team-screen" class="hidden">
+            <h1>🎉 ¡TU EQUIPO ES! 🎉</h1>
+            <div class="team-color">ROJO</div>
+            <div class="emoji">🎅</div>
+            
+            <div class="members-container">
+                <h2 style="color: #8B0000; margin-bottom: 20px;">Integrantes del Equipo Rojo:</h2>
+                <div class="member" data-index="0">🌟 Diego Maldonado</div>
+                <div class="member" data-index="1">🌟 Cristina</div>
+                <div class="member" data-index="2">🌟 Kevin</div>
+                <div class="member" data-index="3">🌟 Mabel</div>
+            </div>
+
+            <p style="font-size: 1.3em; color: #8B0000; margin-top: 20px;">
+                ¡Feliz Navidad! 🎊
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Crear copos de nieve
+        function createSnowflakes() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const snowflake = document.createElement('div');
+                    snowflake.classList.add('snowflake');
+                    snowflake.textContent = '❄️';
+                    snowflake.style.left = Math.random() * 100 + '%';
+                    snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    snowflake.style.opacity = Math.random();
+                    document.body.appendChild(snowflake);
+                    
+                    setTimeout(() => snowflake.remove(), 5000);
+                }, i * 200);
+            }
+        }
+
+        // Crear confeti
+        function createConfetti() {
+            const colors = ['#ff0000', '#FF6347', '#DC143C', '#FFD700', '#FFFFFF'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 20);
+            }
+        }
+
+        // Sonidos usando Web Audio API
+        function playSound(frequency, duration) {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        function playRevealSound() {
+            playSound(523.25, 0.2); // C
+            setTimeout(() => playSound(659.25, 0.2), 150); // E
+            setTimeout(() => playSound(783.99, 0.3), 300); // G
+            setTimeout(() => playSound(1046.50, 0.4), 450); // C high
+        }
+
+        function playMemberSound() {
+            playSound(659.25, 0.15);
+        }
+
+        // Revelar equipo
+        function revealTeam() {
+            playRevealSound();
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('team-screen').classList.remove('hidden');
+            
+            createSnowflakes();
+            createConfetti();
+            
+            // Mostrar miembros uno por uno
+            const members = document.querySelectorAll('.member');
+            members.forEach((member, index) => {
+                setTimeout(() => {
+                    member.classList.add('show');
+                    playMemberSound();
+                }, (index + 1) * 800);
+            });
+        }
+
+        // Iniciar copos de nieve continuos
+        setInterval(createSnowflakes, 3000);
+    </script>
+</body>
+</html>
